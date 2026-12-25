@@ -1,0 +1,156 @@
+
+/*
+===============================================================================
+Procedimiento Almacenado: Cargar Capa Bronze (Origen -> Bronze)
+===============================================================================
+Propósito del script:
+    Este procedimiento almacenado carga datos en el esquema 'Bronce desde archivos CSV externos.
+    Realiza las siguientes acciones:
+    - Trunca las tablas de Bronce antes de cargar los datos.
+    - Utiliza el comando `BULK INSERT` para cargar datos desde archivos CSV a las tablas de Bronce.
+
+Parámetros:
+    Ninguno.
+    Este procedimiento almacenado no acepta parámetros ni devuelve valores.
+
+Ejemplo de uso:
+    EXEC Bronce.load_Bronce;
+===============================================================================
+*/
+
+CREATE OR ALTER PROCEDURE Bronce.load_Bronce AS
+BEGIN
+	DECLARE @Hora_inicio DATETIME, @Hora_finalizacion DATETIME, 
+	@Hora_inico_lote DATETIME, @Hora_finalización_lote DATETIME;
+
+	BEGIN TRY
+		SET @Hora_inico_lote = GETDATE();
+		PRINT'======================================';
+		PRINT'Cargando Datos Capa Bronce';
+		PRINT'======================================';
+
+
+		PRINT'--------------------------------------';
+		PRINT'Cargando las Tablas del sistema CRM';
+		PRINT'--------------------------------------';
+
+		SET @Hora_inicio = GETDATE();
+		PRINT'>> Truncando la tabla: Bronce.crm_cust_info'
+		TRUNCATE TABLE Bronce.crm_cust_info;
+
+		PRINT'>> Insertando los datos en la tabla: Bronce.crm_cust_info'
+
+		BULK INSERT Bronce.crm_cust_info
+		FROM 'C:\Users\henri\OneDrive\Desktop\Data_Warehaouse\sql-data-warehouse-project\sql-data-warehouse-project\datasets\source_crm\cust_info.csv'
+		WITH (
+			FIRSTROW = 2,
+			FIELDTERMINATOR = ',',
+			TABLOCK
+		);
+		SET @Hora_finalizacion = GETDATE();
+		PRINT'>> Duracion de la carga: ' + CAST(DATEDIFF(second,@Hora_inicio, @Hora_finalizacion)AS NVARCHAR) + ' Segundos';
+		PRINT'------------------------';
+
+		SET @Hora_inicio = GETDATE();
+		PRINT'>> Truncando la tabla: Bronce.crm_prd_info'
+		TRUNCATE TABLE Bronce.crm_prd_info;
+
+		PRINT'>> Insertando los datos en la tabla: Bronce.crm_prd_info'
+
+		BULK INSERT Bronce.crm_prd_info
+		FROM 'C:\Users\henri\OneDrive\Desktop\Data_Warehaouse\sql-data-warehouse-project\sql-data-warehouse-project\datasets\source_crm\prd_info.csv'
+		WITH (
+			FIRSTROW = 2,
+			FIELDTERMINATOR = ',',
+			TABLOCK
+		);
+		SET @Hora_finalizacion = GETDATE();
+		PRINT'>> Duracion de la carga: ' + CAST(DATEDIFF(second,@Hora_inicio, @Hora_finalizacion)AS NVARCHAR) + ' Segundos';
+		PRINT'------------------------';
+
+		SET @Hora_inicio = GETDATE();
+		PRINT'>> Truncando la tabla: Bronce.crm_sales_details'
+		TRUNCATE TABLE Bronce.crm_sales_details;
+
+		PRINT'>> Insertando los datos en la tabla: Bronce.crm_sales_details'
+
+		BULK INSERT Bronce.crm_sales_details
+		FROM 'C:\Users\henri\OneDrive\Desktop\Data_Warehaouse\sql-data-warehouse-project\sql-data-warehouse-project\datasets\source_crm\sales_details.csv'
+		WITH (
+			FIRSTROW = 2,
+			FIELDTERMINATOR = ',',
+			TABLOCK
+		);
+		SET @Hora_finalizacion = GETDATE();
+		PRINT'>> Duracion de la carga: ' + CAST(DATEDIFF(second,@Hora_inicio, @Hora_finalizacion)AS NVARCHAR) + ' Segundos';
+		PRINT'------------------------';
+
+		PRINT'--------------------------------------';
+		PRINT'Cargando las Tablas del sistema ERP';
+		PRINT'--------------------------------------';
+
+		SET @Hora_inicio = GETDATE();
+		PRINT'>> Truncando la tabla: Bronce.erp_cust_az12'
+		TRUNCATE TABLE Bronce.erp_cust_az12;
+
+		PRINT'>> Insertando los datos en la tabla: Bronce.erp_cust_az12'
+		BULK INSERT Bronce.erp_cust_az12
+		FROM 'C:\Users\henri\OneDrive\Desktop\Data_Warehaouse\sql-data-warehouse-project\sql-data-warehouse-project\datasets\source_erp\CUST_AZ12.csv'
+		WITH (
+			FIRSTROW = 2,
+			FIELDTERMINATOR = ',',
+			TABLOCK
+		);
+		SET @Hora_finalizacion = GETDATE();
+		PRINT'>> Duracion de la carga: ' + CAST(DATEDIFF(second,@Hora_inicio, @Hora_finalizacion)AS NVARCHAR) + ' Segundos';
+		PRINT'------------------------';
+
+		SET @Hora_inicio = GETDATE();
+		PRINT'>> Truncando la tabla: Bronce.erp_loc_a101'
+		TRUNCATE TABLE Bronce.erp_loc_a101;
+
+		PRINT'>> Insertando los datos en la tabla: Bronce.erp_loc_a101'
+
+		BULK INSERT Bronce.erp_loc_a101
+		FROM 'C:\Users\henri\OneDrive\Desktop\Data_Warehaouse\sql-data-warehouse-project\sql-data-warehouse-project\datasets\source_erp\LOC_A101.csv'
+		WITH (
+			FIRSTROW = 2,
+			FIELDTERMINATOR = ',',
+			TABLOCK
+		);
+		SET @Hora_finalizacion = GETDATE();
+		PRINT'>> Duracion de la carga: ' + CAST(DATEDIFF(second,@Hora_inicio, @Hora_finalizacion)AS NVARCHAR) + ' Segundos';
+		PRINT'------------------------';
+
+		SET @Hora_inicio = GETDATE();
+		PRINT'>> Truncando la tabla: Bronce.erp_px_cat_g1v2'
+		TRUNCATE TABLE Bronce.erp_px_cat_g1v2;
+
+		PRINT'>> Insertando los datos en la tabla: Bronce.erp_px_cat_g1v2'
+
+		BULK INSERT Bronce.erp_px_cat_g1v2
+		FROM 'C:\Users\henri\OneDrive\Desktop\Data_Warehaouse\sql-data-warehouse-project\sql-data-warehouse-project\datasets\source_erp\PX_CAT_G1V2.csv'
+		WITH (
+			FIRSTROW = 2,
+			FIELDTERMINATOR = ',',
+			TABLOCK
+		);
+		SET @Hora_finalizacion = GETDATE();
+		PRINT'>> Duracion de la carga: ' + CAST(DATEDIFF(second,@Hora_inicio, @Hora_finalizacion)AS NVARCHAR) + ' Segundos';
+		PRINT'------------------------';
+
+		SET @Hora_finalización_lote = GETDATE();
+		PRINT'================================';
+		PRINT'Carga de la capa de Bronce completada ';
+		PRINT'>> Duracion total de la carga Capa Bronce: ' + CAST(DATEDIFF(second,@Hora_inico_lote, @Hora_finalización_lote)AS NVARCHAR) + ' Segundos';
+		PRINT'------------------------';
+		END TRY
+		BEGIN CATCH
+			PRINT'=========================================';
+			PRINT'ERROR DURANTE LA CARGA DE DATOS EN LA CAPA BRONCE';
+			PRINT'Mensaje de Error' + ERROR_MESSAGE();
+			PRINT'Mensaje de Error' + CAST(ERROR_NUMBER() AS NVARCHAR);
+			PRINT'Mensaje de Error' + CAST(ERROR_STATE() AS NVARCHAR);
+			PRINT'=========================================';
+		END CATCH
+END
