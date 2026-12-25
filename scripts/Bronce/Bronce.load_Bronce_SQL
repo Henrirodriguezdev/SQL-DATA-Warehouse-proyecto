@@ -1,7 +1,7 @@
 
 /*
 ===============================================================================
-Procedimiento Almacenado: Cargar Capa Bronze (Origen -> Bronze)
+Procedimiento Almacenado: Cargar Capa Bronze (Origen -> Bronce)
 ===============================================================================
 Propósito del script:
     Este procedimiento almacenado carga datos en el esquema 'Bronce desde archivos CSV externos.
