@@ -6,7 +6,7 @@ Script DDL: Crear tablas de Bronze
 Propósito del script:
     Este script crea las tablas en el esquema 'bronze', eliminando las tablas
     existentes si ya existen.
-    Ejecuta este script para redefinir la estructura DDL de las tablas de 'bronze'.
+    Ejecuta este script para redefinir la estructura DDL de las tablas de 'Bronce'.
 ===============================================================================
 */
 
