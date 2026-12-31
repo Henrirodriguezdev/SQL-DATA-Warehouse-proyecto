@@ -1,6 +1,16 @@
 # SQL-DATA-Warehouse-proyecto
 Estoy construyendo un almacén de datos moderno con SQL-SERVER, incluyendo procesos de ETL, Modelado de Datos y Análisis de Datos.
 
+<img width="942" height="775" alt="image" src="https://github.com/user-attachments/assets/b16b25d2-db8a-4564-a147-227ee2024c65" />
+
+
+
+
+
+
+
+
+
 ## Proyecto de Data Warehouse y Analítica
 
 # ¡Bienvenido al repositorio Proyecto de Data Warehouse y Analítica! 🚀
